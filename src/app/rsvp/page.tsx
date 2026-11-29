@@ -5,6 +5,7 @@ import Link from 'next/link'
 import GiftWishes from '@/components/GiftWishes'
 import { postToSheet } from '@/lib/sheet'
 import FbPageLink from '@/components/FbPageLink'
+import PeekCat from '@/components/PeekCat'
 
 export default function RSVPPage() {
   const [loading, setLoading] = useState(false)
@@ -75,7 +76,8 @@ export default function RSVPPage() {
         <h1 className="text-4xl font-serif font-bold text-[#536B3E] text-center mb-2">RSVP</h1>
         <p className="text-center text-[#789568] mb-12">รบกวนตอบรับภายในวันที่ 15 พฤศจิกายน 2569 เพื่อให้เราเตรียมการต้อนรับได้อย่างเหมาะสม<br /><span className="inline-block mt-3 px-4 py-1.5 rounded-full bg-[#C9A45C]/15 text-[#536B3E] text-sm">🎁 ตอบรับว่ามาร่วมงาน มีสิทธิ์ลุ้น Smart Watch, ลำโพง Aiwa และรางวัลอื่น ๆ ในงานเลี้ยง</span></p>
 
-        <div className="bg-white rounded-3xl shadow-xl p-8 border border-[#789568]/10">
+        <div className="relative mt-20 bg-white rounded-3xl shadow-xl p-8 border border-[#789568]/10">
+          <PeekCat cat={2} className="right-6" />
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <label className="block text-[#536B3E] font-semibold mb-2">ชื่อ-นามสกุล *</label>
@@ -185,7 +187,8 @@ export default function RSVPPage() {
         </div>
       )}
 
-      <footer className="bg-gradient-to-r from-[#536B3E] to-[#3a4d2e] text-white py-12 mt-16 border-t border-[#789568]/20">
+      <footer className="relative bg-gradient-to-r from-[#536B3E] to-[#3a4d2e] text-white py-12 mt-16 border-t border-[#789568]/20">
+        <PeekCat cat={1} className="left-6 sm:left-16" />
         <div className="max-w-6xl mx-auto px-4 text-center space-y-3">
           <p className="font-serif text-lg font-semibold text-[#B7A286]">PARN & MIKE</p>
           <p className="text-sm text-[#B7A286]">© 2026 Our Special Day. All our love.</p>

@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import VisitorCounter from '@/components/VisitorCounter'
 import FbPageLink from '@/components/FbPageLink'
+import PeekCat from '@/components/PeekCat'
 
 const GALLERY_PHOTOS = [
   'https://i.postimg.cc/LsG5B2rF/853627697-29575805742005040-2034688767196755346-n.jpg',
@@ -228,7 +229,8 @@ export default function Home() {
           </div>
 
           {/* Date & Venue */}
-          <div className="bg-white/90 backdrop-blur rounded-3xl px-6 py-6 shadow-lg max-w-md mx-auto">
+          <div className="relative bg-white/90 backdrop-blur rounded-3xl px-6 py-6 shadow-lg max-w-md mx-auto !mt-16">
+            <PeekCat cat={2} className="right-5" />
             <p className="text-[#536B3E] font-serif text-xl md:text-2xl font-bold">Sunday, 6 December 2026</p>
             <p className="text-[#789568] font-serif text-sm mt-1">วันอาทิตย์ที่ 6 ธันวาคม 2569 · ตั้งแต่เวลา 07.09 น.</p>
             <div className="w-12 h-px bg-[#C9A45C] mx-auto my-4"></div>
@@ -441,6 +443,8 @@ export default function Home() {
 
       {/* CTA Buttons */}
       <section className="max-w-2xl mx-auto px-4 py-12 text-center">
+        <img src="/images/couple-chibi.webp" alt="Parn & Mike" loading="lazy" className="w-44 sm:w-52 h-auto mx-auto mb-6 drop-shadow-md" />
+        <p className="font-serif text-[#536B3E] text-lg font-semibold mb-6">See you on our big day! <span className="block text-sm font-normal text-[#789568] mt-1">แล้วเจอกันในวันงานนะคะ 💚</span></p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link href="/rsvp" className="px-12 py-4 bg-gradient-to-r from-[#789568] to-[#536B3E] text-white font-serif font-bold rounded-full hover:from-[#536B3E] hover:to-[#3a4d2e] shadow-lg transition-all">
             RSVP Now / ตอบรับเลย
@@ -452,7 +456,8 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gradient-to-r from-[#536B3E] to-[#3a4d2e] text-white py-12 mt-16 border-t border-[#789568]/20">
+      <footer className="relative bg-gradient-to-r from-[#536B3E] to-[#3a4d2e] text-white py-12 mt-16 border-t border-[#789568]/20">
+        <PeekCat cat={3} className="right-4 sm:right-16" />
         <div className="max-w-6xl mx-auto px-4 text-center space-y-3">
           <p className="font-serif text-lg font-semibold text-[#B7A286]">PARN & MIKE</p>
           <p className="text-sm text-[#B7A286]">© 2026 Our Special Day. All our love.</p>

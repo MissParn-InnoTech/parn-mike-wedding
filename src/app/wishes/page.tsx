@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import GiftWishes, { WISHES_SCRIPT_URL } from '@/components/GiftWishes'
 import FbPageLink from '@/components/FbPageLink'
+import PeekCat from '@/components/PeekCat'
 
 type Wish = { name: string; side?: string; message: string }
 
@@ -78,7 +79,8 @@ export default function WishesPage() {
         </div>
       </main>
 
-      <footer className="bg-gradient-to-r from-[#536B3E] to-[#3a4d2e] text-white py-12 mt-16 border-t border-[#789568]/20">
+      <footer className="relative bg-gradient-to-r from-[#536B3E] to-[#3a4d2e] text-white py-12 mt-16 border-t border-[#789568]/20">
+        <PeekCat cat={1} className="right-6 sm:right-16" />
         <div className="max-w-6xl mx-auto px-4 text-center space-y-3">
           <p className="font-serif text-lg font-semibold text-[#B7A286]">PARN & MIKE</p>
           <p className="text-sm text-[#B7A286]">© 2026 Our Special Day. All our love.</p>
