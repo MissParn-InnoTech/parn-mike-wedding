@@ -7,6 +7,7 @@ import { STICKER_KEYS, StickerIcon } from '@/components/CuteStickers'
 import VoiceInput from '@/components/VoiceInput'
 import WishExamples from '@/components/WishExamples'
 import FbPageLink from '@/components/FbPageLink'
+import PeekCat from '@/components/PeekCat'
 
 // In-venue guestbook: guests write a short wish on a card, decorate it with stickers and can
 // attach a photo. The Apps Script (v6+) saves cards to the separate "อวยพรในงาน" sheet, with
@@ -270,7 +271,7 @@ export default function GuestbookPage() {
             </button>
           </div>
         ) : (
-          <form onSubmit={send} className="bg-white rounded-3xl shadow-xl p-6 space-y-5 border border-[#789568]/10">
+          <form onSubmit={send} className="relative mt-12 bg-white rounded-3xl shadow-xl p-6 space-y-5 border border-[#789568]/10">
             <div>
               <p className="block text-sm font-semibold text-[#536B3E] mb-2">เลือกสติ๊กเกอร์ <span className="font-normal text-[#B7A286]">({picked.length}/{MAX_STICKERS})</span></p>
               <div className="grid grid-cols-8 gap-2">
@@ -370,6 +371,7 @@ export default function GuestbookPage() {
             >
               {status === 'sending' ? 'กำลังส่ง…' : 'ส่งการ์ดอวยพร 💌'}
             </button>
+            <PeekCat cat={1} className="right-5" />
           </form>
         )}
 

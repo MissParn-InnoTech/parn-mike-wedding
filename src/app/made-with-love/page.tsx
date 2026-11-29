@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import FbPageLink from '@/components/FbPageLink'
 import Showcase from './Showcase'
+import PeekCat from '@/components/PeekCat'
 
 export const metadata: Metadata = {
   title: 'Made with Love · PARN & MIKE',
@@ -74,7 +75,8 @@ export default function MadeWithLovePage() {
         </div>
       </main>
 
-      <footer className="bg-gradient-to-r from-[#536B3E] to-[#3a4d2e] text-white py-12 mt-8 border-t border-[#789568]/20">
+      <footer className="relative bg-gradient-to-r from-[#536B3E] to-[#3a4d2e] text-white py-12 mt-8 border-t border-[#789568]/20">
+        <PeekCat cat={4} className="right-6 sm:right-16" />
         <div className="max-w-6xl mx-auto px-4 text-center space-y-3">
           <p className="font-serif text-lg font-semibold text-[#B7A286]">PARN & MIKE</p>
           <p className="text-sm text-[#B7A286]">© 2026 Our Special Day. All our love.</p>
