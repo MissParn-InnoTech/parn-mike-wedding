@@ -216,6 +216,8 @@ export default function GuestbookPage() {
             {wall.length ? wallGrid : <p className="text-center font-serif text-xl text-[#789568] mt-20">No wishes yet — be the first 💗</p>}
           </main>
         </div>
+        <img src="/images/cat-3.webp" alt="" aria-hidden="true" className="fixed bottom-0 right-40 w-40 h-auto pointer-events-none select-none z-10" />
+        <img src="/images/cat-4.webp" alt="" aria-hidden="true" className="fixed bottom-0 right-6 w-28 h-auto pointer-events-none select-none z-10" />
       </div>
     )
   }
@@ -263,7 +265,7 @@ export default function GuestbookPage() {
 
         {status === 'sent' ? (
           <div className="bg-white rounded-3xl shadow-xl p-8 text-center border border-[#789568]/10">
-            <p className="text-5xl mb-3">🎉</p>
+            <img src="/images/couple-chibi.webp" alt="" aria-hidden="true" className="w-36 h-auto mx-auto mb-3 drop-shadow-md" />
             <h2 className="font-serif text-2xl font-bold text-[#536B3E] mb-2">ส่งการ์ดแล้ว ขอบคุณมากนะคะ</h2>
             <p className="font-serif text-[#789568] mb-6">การ์ดของคุณจะขึ้นบน Wishing Wall ด้านล่างค่ะ</p>
             <button onClick={again} className="px-8 py-3 rounded-full border-2 border-[#789568] text-[#536B3E] font-serif font-semibold hover:bg-[#789568] hover:text-white transition">
@@ -376,12 +378,19 @@ export default function GuestbookPage() {
         )}
 
         <section className="mt-14">
+          <img src="/images/couple-chibi.webp" alt="" aria-hidden="true" loading="lazy" className="w-28 h-auto mx-auto mb-3 drop-shadow-md" />
           <h2 className="font-serif text-2xl font-bold text-[#536B3E] text-center mb-1">Wishing Wall</h2>
           <p className="text-center text-sm text-[#789568] mb-8">Updates every 30 seconds</p>
           {wall.length ? wallGrid : <p className="text-center text-sm text-[#789568]">No wishes yet — be the first 💗</p>}
         </section>
 
-        <div className="text-center mt-12">
+        <div aria-hidden="true" className="mt-14 flex items-end justify-center gap-1 sm:gap-3 border-b-2 border-[#C9A45C]/40 pb-0 -mb-px">
+          {[1, 2, 3, 4].map((n) => (
+            <img key={n} src={`/images/cat-${n}.webp`} alt="" loading="lazy" className={`h-auto pointer-events-none select-none ${n === 3 ? 'w-24 sm:w-28' : 'w-16 sm:w-20'}`} />
+          ))}
+        </div>
+
+        <div className="text-center mt-10">
           <Link href="/" className="text-[#789568] hover:text-[#536B3E] font-semibold underline">← Back to Home</Link>
           <div className="mt-6"><FbPageLink tone="dark" /></div>
         </div>
