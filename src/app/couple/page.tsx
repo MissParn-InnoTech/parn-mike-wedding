@@ -2,19 +2,29 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { SHEET_SCRIPT_URL } from '@/lib/sheet'
 
 // Private page for the bride & groom: RSVP list from the Google Sheet.
-// Password is checked on the server (/api/couple/*); nothing secret is in this file.
+// Opened with a secret link: /couple#<key>. The key is checked by Apps Script against the
+// Script Property COUPLE_TOKEN; it is never in the site code. A hash (#) is not sent to servers.
+const KEY_STORE = 'pm_couple_key'
 
 type Row = { time: string; name: string; phone: string; status: string; size: number }
 type Entry = Row & { dupes: number }
 type Filter = 'all' | 'yes' | 'no'
 
 const ERRORS: Record<string, string> = {
-  'not-configured': 'ยังไม่ได้ตั้งรหัสผ่านใน Vercel (COUPLE_PASSWORD และ COUPLE_SHEET_TOKEN)',
-  'token-mismatch': 'รหัสเชื่อมชีต (COUPLE_TOKEN ใน Apps Script) ไม่ตรงกับใน Vercel',
   'script-old': 'Apps Script ยังเป็นเวอร์ชันเก่า กรุณา Deploy เวอร์ชัน 9',
   'sheet-unreachable': 'ติดต่อ Google Sheet ไม่ได้ ลองกดรีเฟรชอีกครั้งนะคะ',
+}
+
+function readKey() {
+  const fromHash = decodeURIComponent(location.hash.slice(1))
+  if (fromHash) {
+    try { localStorage.setItem(KEY_STORE, fromHash) } catch {}
+    return fromHash
+  }
+  try { return localStorage.getItem(KEY_STORE) || '' } catch { return '' }
 }
 
 const norm = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase()
@@ -27,25 +37,28 @@ function fmtTime(iso: string) {
 }
 
 export default function CouplePage() {
-  const [state, setState] = useState<'loading' | 'login' | 'ready' | 'error'>('loading')
+  const [state, setState] = useState<'loading' | 'denied' | 'ready' | 'error'>('loading')
   const [rows, setRows] = useState<Row[]>([])
   const [error, setError] = useState('')
   const [at, setAt] = useState('')
-  const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
-  const [loginMsg, setLoginMsg] = useState('')
   const [q, setQ] = useState('')
   const [filter, setFilter] = useState<Filter>('all')
   const [showDupes, setShowDupes] = useState(false)
 
   const load = useCallback(async () => {
+    const key = readKey()
+    if (key.length < 16) { setState('denied'); return }
     setBusy(true)
     try {
-      const r = await fetch('/api/couple/data', { cache: 'no-store' })
+      const r = await fetch(`${SHEET_SCRIPT_URL}?action=couple&token=${encodeURIComponent(key)}`, { cache: 'no-store' })
       const d = await r.json()
-      if (r.status === 401) { setState('login'); return }
-      if (!d.ok) { setError(ERRORS[d.error] || 'เกิดข้อผิดพลาด'); setState(d.error === 'not-configured' ? 'login' : 'error'); return }
-      setRows(d.rsvp); setAt(d.at); setError(''); setState('ready')
+      if (d?.error === 'unauthorized') {
+        try { localStorage.removeItem(KEY_STORE) } catch {}
+        setState('denied'); return
+      }
+      if (!d?.ok || !Array.isArray(d.rsvp)) { setError(ERRORS['script-old']); setState('error'); return }
+      setRows(d.rsvp); setAt(new Date().toISOString()); setError(''); setState('ready')
     } catch {
       setError(ERRORS['sheet-unreachable']); setState('error')
     } finally {
@@ -55,25 +68,9 @@ export default function CouplePage() {
 
   useEffect(() => { load() }, [load])
 
-  const login = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!password || busy) return
-    setBusy(true); setLoginMsg('')
-    try {
-      const r = await fetch('/api/couple/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) })
-      const d = await r.json()
-      if (d.ok) { setPassword(''); await load(); return }
-      setLoginMsg(d.error === 'not-configured' ? ERRORS['not-configured'] : 'รหัสผ่านไม่ถูกต้องค่ะ')
-    } catch {
-      setLoginMsg('เชื่อมต่อไม่ได้ ลองใหม่อีกครั้งนะคะ')
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  const logout = async () => {
-    await fetch('/api/couple/logout', { method: 'POST' }).catch(() => {})
-    setRows([]); setState('login')
+  const forget = () => {
+    try { localStorage.removeItem(KEY_STORE) } catch {}
+    setRows([]); setState('denied')
   }
 
   // Latest answer per name counts; older answers from the same person are "dupes".
@@ -118,28 +115,16 @@ export default function CouplePage() {
     return <div className="min-h-screen bg-[#F5EBD2] flex items-center justify-center font-serif text-[#789568]">กำลังโหลด…</div>
   }
 
-  if (state === 'login') {
+  if (state === 'denied') {
     return (
       <div className="min-h-screen bg-[#F5EBD2] flex items-center justify-center px-4">
-        <form onSubmit={login} className="w-full max-w-sm bg-white rounded-3xl shadow-xl border border-[#789568]/10 p-8 text-center">
+        <div className="w-full max-w-sm bg-white rounded-3xl shadow-xl border border-[#789568]/10 p-8 text-center">
           <img src="/images/couple-chibi.webp" alt="" aria-hidden="true" className="w-28 h-auto mx-auto mb-4" />
           <p className="text-[10px] tracking-[0.25em] text-[#C9A45C] font-semibold">FOR PARN &amp; MIKE ONLY</p>
-          <h1 className="font-serif text-2xl font-bold text-[#536B3E] mt-1 mb-1">สำหรับคู่บ่าวสาว</h1>
-          <p className="text-sm text-[#789568] mb-6">ใส่รหัสผ่านเพื่อดูรายชื่อแขกที่ตอบรับ</p>
-          <input
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="รหัสผ่าน"
-            className="w-full px-4 py-3 border-2 border-[#C9A45C] rounded-xl focus:outline-none focus:border-[#789568] text-center"
-          />
-          {(loginMsg || error) && <p className="text-sm text-[#c0566f] mt-3">{loginMsg || error}</p>}
-          <button disabled={busy} className="mt-5 w-full py-3 rounded-full bg-[#536B3E] hover:bg-[#3a4d2e] disabled:opacity-60 text-white font-semibold transition">
-            {busy ? 'กำลังตรวจสอบ…' : 'เข้าสู่ระบบ'}
-          </button>
-          <Link href="/" className="block mt-5 text-xs text-[#789568] underline">← กลับหน้าแรก</Link>
-        </form>
+          <h1 className="font-serif text-2xl font-bold text-[#536B3E] mt-1 mb-2">หน้านี้สำหรับคู่บ่าวสาว</h1>
+          <p className="text-sm text-[#789568]">เปิดได้จากลิงก์ส่วนตัวของเจ้าบ่าวเจ้าสาวเท่านั้นค่ะ</p>
+          <Link href="/" className="inline-block mt-6 text-sm text-[#536B3E] underline">← กลับหน้าแรก</Link>
+        </div>
       </div>
     )
   }
@@ -153,7 +138,7 @@ export default function CouplePage() {
           <span className="font-serif font-bold text-lg text-[#789568]">PARN &amp; MIKE <span className="text-xs font-normal text-[#C9A45C] ml-1">· for us</span></span>
           <div className="flex items-center gap-2">
             <button onClick={load} disabled={busy} className="text-xs px-3 py-1.5 rounded-full border border-[#789568]/40 text-[#536B3E] disabled:opacity-50">{busy ? 'กำลังโหลด…' : '↻ รีเฟรช'}</button>
-            <button onClick={logout} className="text-xs px-3 py-1.5 rounded-full text-[#789568] underline">ออกจากระบบ</button>
+            <button onClick={forget} className="text-xs px-3 py-1.5 rounded-full text-[#789568] underline">ลืมเครื่องนี้</button>
           </div>
         </div>
       </nav>
