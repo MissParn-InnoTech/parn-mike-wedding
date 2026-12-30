@@ -165,6 +165,33 @@ export default function GalleryPage() {
       </header>
 
       <main className="max-w-6xl mx-auto px-3 sm:px-6 pb-16">
+        <section className="mb-12">
+          <h2 className="mb-6 text-center font-serif text-2xl font-bold text-[#536B3E]">รูปจากช่างภาพ 📷</h2>
+          {[
+            ['กล้องหลัก', '1C9M6P4HFuF_3R-lzcBgmX8jz55xW08Ut'],
+            ['แคนดิด', '1Zu1RnPuxfPitJHNO9AfqmvcOdMeFT3qV'],
+            ['แคนดิดแขก', '1PgqdIjkAnPPs_JhCU2Y8vGg-E93iKBP5'],
+          ].map(([label, id]) => (
+            <div key={id} className="mb-8">
+              <h3 className="mb-2 font-serif text-lg font-semibold text-[#536B3E]">{label}</h3>
+              <iframe
+                src={`https://drive.google.com/embeddedfolderview?id=${id}#grid`}
+                title={label}
+                loading="lazy"
+                className="h-[70vh] w-full rounded-2xl border-0 bg-white"
+              />
+              <a
+                href={`https://drive.google.com/drive/folders/${id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 block text-center font-serif text-[#536B3E] underline"
+              >
+                เปิดดูเต็มจอใน Google Drive
+              </a>
+            </div>
+          ))}
+        </section>
+        <h2 className="mb-4 text-center font-serif text-2xl font-bold text-[#536B3E]">รูปจากเพื่อน ๆ</h2>
         {photos === null && !failed && <p className="text-center font-serif text-[#789568]">กำลังโหลดรูป…</p>}
         {failed && <p className="text-center font-serif text-[#789568]">ยังเปิดแกลเลอรี่ไม่ได้ตอนนี้ ลองใหม่อีกครั้งนะคะ</p>}
         {photos && photos.length === 0 && <p className="text-center font-serif text-[#789568]">ยังไม่มีรูป เป็นคนแรกที่ส่งรูปได้เลยนะคะ 💗</p>}
