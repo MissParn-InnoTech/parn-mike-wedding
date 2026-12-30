@@ -165,6 +165,17 @@ export default function GalleryPage() {
       </header>
 
       <main className="max-w-6xl mx-auto px-3 sm:px-6 pb-16">
+        <div className="max-w-md mx-auto mb-10 rounded-3xl bg-white p-6 text-center shadow-[0_4px_14px_rgba(83,107,62,0.18)]">
+          <p className="font-serif text-xl font-bold text-[#536B3E] mb-4">รูปจากช่างภาพ 📷</p>
+          <a
+            href="https://drive.google.com/drive/folders/1O2ZY2Qop-zkk6UVejUSUqoOkDShtQK79?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block rounded-full bg-[#536B3E] px-8 py-4 font-serif text-lg font-semibold text-white"
+          >
+            กดดูรูปทั้งหมด
+          </a>
+        </div>
         {photos === null && !failed && <p className="text-center font-serif text-[#789568]">กำลังโหลดรูป…</p>}
         {failed && <p className="text-center font-serif text-[#789568]">ยังเปิดแกลเลอรี่ไม่ได้ตอนนี้ ลองใหม่อีกครั้งนะคะ</p>}
         {photos && photos.length === 0 && <p className="text-center font-serif text-[#789568]">ยังไม่มีรูป เป็นคนแรกที่ส่งรูปได้เลยนะคะ 💗</p>}
